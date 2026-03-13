@@ -58,7 +58,7 @@ export default function TodoHandler() {
     <VStack align="stretch" gap="32px" marginTop="24px">
       {!pending.length && (
 
-      <Box marginTop="80px" marginBottom="80px" gap="8px">
+      <Box marginTop="80px" marginBottom="80px" gap="8px" justifyContent="center" alignItems="center" display="flex" flexDirection="column">
         <Image src={logo} alt="Logo" width="80px" height="70px" opacity={0.3} />
         <Heading fontSize="text.base" fontWeight="heading.2" color="text-primary" marginTop="8px">
           {t('dashboard.emptyTitle')}
