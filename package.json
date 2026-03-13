@@ -50,6 +50,7 @@
     "react-dom": "^19.2.0",
     "react-helmet-async": "^2.0.5",
     "react-i18next": "^16.2.3",
+    "react-router-dom": "^7.13.1",
     "styled-components": "^6.1.19",
     "swagger-autogen": "^2.23.7",
     "swagger-ui-express": "^5.0.1",
