@@ -1,4 +1,4 @@
-import {Box, Button, Heading, HStack, Image, Input, Text, Textarea} from '@chakra-ui/react';
+import {Box, Button, FieldErrorText, FieldLabel, FieldRoot, Heading, HStack, Image, Input, Span, Text, Textarea} from '@chakra-ui/react';
 import {type FormEvent, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate, useParams} from 'react-router-dom';
@@ -13,6 +13,7 @@ export default function TodoForm() {
   const isEditing = Boolean(id);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [titleError, setTitleError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -26,6 +27,13 @@ export default function TodoForm() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (!title.trim()) {
+      setTitleError(t('todoForm.titleRequired'));
+      return;
+    }
+
+    setTitleError('');
     setIsLoading(true);
 
     try {
@@ -46,18 +54,17 @@ export default function TodoForm() {
         <HStack gap="12px" alignItems="center">
           <Box
             as="button"
-            onClick={() => navigate('/')}
             width="36px"
             height="36px"
             minWidth="36px"
             borderRadius="50%"
-            border="1px solid"
-            borderColor="border-gray"
             display="flex"
             alignItems="center"
             justifyContent="center"
             cursor="pointer"
-            bg="transparent"
+            bg="fill-gray"
+            _hover={{bg: 'fill-gray-hover'}}
+            onClick={() => navigate('/')}
           >
             <Image src={iconBackwards} alt="" width="16px" height="16px" />
           </Box>
@@ -66,56 +73,42 @@ export default function TodoForm() {
           </Heading>
         </HStack>
 
-        <Box marginTop="24px">
-          <Text
-            as="label"
-            fontSize="text.small"
-            fontWeight="text.alternative"
-            color="text-secondary"
-            marginBottom="6px"
-            display="block"
-          >
-            <Text as="span" color="text-danger">
-              *
-            </Text>{' '}
-            {t('todoForm.title')}
-          </Text>
+        <FieldRoot invalid={!!titleError} marginTop="24px">
+          {/* @ts-expect-error Chakra v3 + React 19 children typing issue */}
+          <FieldLabel fontSize="text.small" fontWeight="text.alternative" color="text-secondary">
+            <Span color="text-danger">*</Span> {t('todoForm.title')}
+          </FieldLabel>
           <Input
             type="text"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              if (titleError) setTitleError('');
+            }}
             size="lg"
-            borderColor="border-gray"
             borderRadius="4px"
-            backgroundColor="#FFFFFF"
             _focus={{borderColor: 'border-brand'}}
           />
-        </Box>
+          {/* @ts-expect-error Chakra v3 + React 19 children typing issue */}
+          <FieldErrorText fontSize="text.small" color="text-danger">{titleError}</FieldErrorText>
+        </FieldRoot>
 
-        <Box marginTop="24px">
-          <Text
-            as="label"
-            fontSize="text.small"
-            fontWeight="text.alternative"
-            color="text-secondary"
-            marginBottom="6px"
-            display="block"
-          >
+        <FieldRoot marginTop="24px">
+          {/* @ts-expect-error Chakra v3 + React 19 children typing issue */}
+          <FieldLabel fontSize="text.small" fontWeight="text.alternative" color="text-secondary">
             {t('todoForm.description')}
-          </Text>
+          </FieldLabel>
           <Textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
-            borderColor="border-gray"
             borderRadius="4px"
-            backgroundColor="#FFFFFF"
             fontSize="text.base"
             _focus={{borderColor: 'border-brand'}}
           />
-        </Box>
+        </FieldRoot>
 
-        <HStack justifyContent="space-between" marginTop="32px">
+        <HStack flexDirection={{base: 'column', md: 'row'}} justifyContent="space-between" marginTop="32px" gap="12px">
           <Button
             type="button"
             onClick={() => navigate('/')}
@@ -129,7 +122,7 @@ export default function TodoForm() {
             borderColor="fill-gray"
             _hover={{bg: 'fill-gray-hover'}}
           >
-            {t('todoForm.cancel')}
+            {isEditing ? t('todoForm.cancel') : t('todoForm.discard')}
           </Button>
           <Button
             type="submit"
@@ -137,11 +130,11 @@ export default function TodoForm() {
             borderRadius="100px"
             fontSize="text.small"
             fontWeight="text.alternative"
-            disabled={!title || isLoading}
+            disabled={isLoading}
             loading={isLoading}
           >
             <HStack gap="4px">
-              <Text color="text-white">{t('todoForm.save')}</Text>
+              <Text color="text-white">{isEditing ? t('todoForm.save') : t('todoForm.create')}</Text>
               <Image src={iconCheck} alt="" width="16px" height="16px" filter="brightness(0) invert(1)" />
             </HStack>
           </Button>

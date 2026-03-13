@@ -54,22 +54,21 @@ export default function TodoHandler() {
   const pending = todos.filter((t) => !t.completed);
   const completed = todos.filter((t) => t.completed);
 
-  if (todos.length === 0) {
-    return (
-      <VStack marginTop="80px" marginBottom="80px" gap="8px">
-        <Image src={logo} alt="" width="80px" height="70px" opacity={0.3} />
+  return (
+    <VStack align="stretch" gap="32px" marginTop="24px">
+      {!pending.length && (
+
+      <Box marginTop="80px" marginBottom="80px" gap="8px">
+        <Image src={logo} alt="Logo" width="80px" height="70px" opacity={0.3} />
         <Heading fontSize="text.base" fontWeight="heading.2" color="text-primary" marginTop="8px">
           {t('dashboard.emptyTitle')}
         </Heading>
         <Text fontSize="text.small" color="text-tertiary">
           {t('dashboard.emptyDescription')}
         </Text>
-      </VStack>
-    );
-  }
+      </Box>
+    )}
 
-  return (
-    <VStack align="stretch" gap="32px" marginTop="24px">
       {pending.length > 0 && (
         <Box>
           <Heading 

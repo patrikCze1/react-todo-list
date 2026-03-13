@@ -32,5 +32,8 @@
   "todoForm.title": "Title",
   "todoForm.description": "Description",
   "todoForm.cancel": "Cancel",
-  "todoForm.save": "Save"
+  "todoForm.discard": "Discard",
+  "todoForm.save": "Save changes",
+  "todoForm.create": "Create task",
+  "todoForm.titleRequired": "Title is required"
 }
