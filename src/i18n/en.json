@@ -18,5 +18,19 @@
   "registration.submit": "Sign up",
   "registration.haveAccount": "Already have an account?",
   "registration.logIn": "Log in",
-  "dashboard.logout": "Log out"
+  "layout.logout": "Log out",
+  "dashboard.greeting": "Hello {{name}}!",
+  "dashboard.addTask": "Add task",
+  "dashboard.emptyTitle": "You are amazing!",
+  "dashboard.emptyDescription": "There is no more task to do.",
+  "dashboard.pending": "To-do",
+  "dashboard.completed": "Completed",
+  "todo.edit": "Edit",
+  "todo.delete": "Delete",
+  "todoForm.heading": "New Task",
+  "todoForm.headingEdit": "Edit Task",
+  "todoForm.title": "Title",
+  "todoForm.description": "Description",
+  "todoForm.cancel": "Cancel",
+  "todoForm.save": "Save"
 }

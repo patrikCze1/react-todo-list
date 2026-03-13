@@ -5,6 +5,8 @@ import {Login} from './pages/Login';
 import {Registration} from './pages/Registration';
 import {Dashbaord} from './pages/Dashboard';
 import {ProtectedRoute} from './components/auth/ProtectedRoute';
+import MainLayout from './components/layout/MainLayout';
+import TodoFormPage from './pages/TodoFormPage';
 
 function App() {
   const {i18n, t} = useTranslation();
@@ -24,7 +26,11 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registration" element={<Registration />} />
           <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Dashbaord />} />
+            <Route element={<MainLayout />}>
+              <Route path="/" element={<Dashbaord />} />
+              <Route path="/todo/new" element={<TodoFormPage />} />
+              <Route path="/todo/:id/edit" element={<TodoFormPage />} />
+            </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

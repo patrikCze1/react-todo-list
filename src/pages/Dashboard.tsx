@@ -1,33 +1,45 @@
-import {Button, HStack, Text, VStack} from '@chakra-ui/react';
-import {useNavigate} from 'react-router-dom';
+import {Box, Button, Heading, HStack, Image, Text} from '@chakra-ui/react';
 import {useTranslation} from 'react-i18next';
 import {useAuth} from '../context/AuthContext';
-import Logo from '../components/the/Logo';
+import iconAdd from '../assets/icons/icon-add.svg';
+import TodoHandler from '../components/todo/TodoHandler';
+import { useNavigate } from 'react-router-dom';
 
 export function Dashbaord() {
-  const {user, logout} = useAuth();
-  const navigate = useNavigate();
+  const {user} = useAuth();
   const {t} = useTranslation();
+  const navigate = useNavigate();
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  const today = new Date().toLocaleDateString('cs-CZ', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  function handleCreateNewTaskClick() {
+    navigate('/todo/new');
+  }
 
   return (
-    <VStack padding="24px" align="stretch">
-      <HStack justifyContent="space-between">
-        <Logo />
-        <HStack gap="16px">
-          <Text fontSize="text.base" color="text-primary">
-            {user?.username}
+    <Box bg="fill-white" borderRadius="16px" padding="32px" marginTop="8px">
+      <HStack justifyContent="space-between" alignItems="flex-start">
+        <Box>
+          <Heading fontSize="heading.1" fontWeight="heading.1" color="text-primary">
+            {t('dashboard.greeting', {name: user?.username})}
+          </Heading>
+          <Text fontSize="text.base" color="text-tertiary" marginTop="4px">
+            {today}
           </Text>
-          <Button onClick={handleLogout} variant="outline" size="sm" borderRadius="100px">
-            {t('dashboard.logout')}
-          </Button>
-        </HStack>
+        </Box>
+        <Button size="sm" borderRadius="100px" onClick={handleCreateNewTaskClick}>
+          <HStack gap="4px">
+            <Text color='text-white' fontSize="text.small" fontWeight='text.alternative'>{t('dashboard.addTask')}</Text>
+            <Image src={iconAdd} alt="" width="16px" height="16px" filter="brightness(0) invert(1)" />
+          </HStack>
+        </Button>
       </HStack>
-      <h1>Dashboard</h1>
-    </VStack>
+
+      <TodoHandler />
+    </Box>
   );
 }

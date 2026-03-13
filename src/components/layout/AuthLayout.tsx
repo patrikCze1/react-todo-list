@@ -8,7 +8,6 @@ import {
   Input,
   Text,
   VStack,
-  Stack,
 } from '@chakra-ui/react';
 import {type FormEvent, useState} from 'react';
 import {useTranslation} from 'react-i18next';

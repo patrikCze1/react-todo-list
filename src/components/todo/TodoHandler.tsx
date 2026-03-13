@@ -1,0 +1,109 @@
+import {Box, Heading, Image, Text, VStack} from '@chakra-ui/react';
+import {useEffect, useState} from 'react';
+import {useTranslation} from 'react-i18next';
+import {useNavigate} from 'react-router-dom';
+import axiosInstance from '../../api/axiosInstance';
+import logo from '../../assets/logo.svg';
+import type {Todo} from '../../types/todo';
+import TodoCard from './TodoCard';
+
+export default function TodoHandler() {
+  const {t} = useTranslation();
+  const navigate = useNavigate();
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchTodos()
+  }, []);
+
+  async function fetchTodos() {
+    setLoading(true);
+    try {
+      const res = await axiosInstance.get<{ todos: Todo[] }>('/api/todo/list');
+      
+      setTodos(res.data.todos);
+    } catch (error) {
+      console.error('Error fetching todos:', error);
+      
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const handleToggle = async (id: string) => {
+    const todo = todos.find((t) => t.id === id);
+    if (!todo) return;
+
+    const endpoint = todo.completed ? `/api/todo/${id}/incomplete` : `/api/todo/${id}/complete`;
+    await axiosInstance.post(endpoint);
+    setTodos((prev) => prev.map((t) => (t.id === id ? {...t, completed: !t.completed} : t)));
+  };
+
+  const handleEdit = (id: string) => {
+    navigate(`/todo/${id}/edit`);
+  };
+
+  const handleDelete = async (id: string) => {
+    await axiosInstance.delete(`/api/todo/${id}`);
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  if (loading) return null;
+
+  const pending = todos.filter((t) => !t.completed);
+  const completed = todos.filter((t) => t.completed);
+
+  if (todos.length === 0) {
+    return (
+      <VStack marginTop="80px" marginBottom="80px" gap="8px">
+        <Image src={logo} alt="" width="80px" height="70px" opacity={0.3} />
+        <Heading fontSize="text.base" fontWeight="heading.2" color="text-primary" marginTop="8px">
+          {t('dashboard.emptyTitle')}
+        </Heading>
+        <Text fontSize="text.small" color="text-tertiary">
+          {t('dashboard.emptyDescription')}
+        </Text>
+      </VStack>
+    );
+  }
+
+  return (
+    <VStack align="stretch" gap="32px" marginTop="24px">
+      {pending.length > 0 && (
+        <Box>
+          <Heading 
+            fontSize="heading.2" 
+            fontWeight="heading.2" 
+            color="text-primary" 
+            borderBottom="1px solid"
+            borderColor="border-gray"
+            paddingBottom="8px"
+            >
+            {t('dashboard.pending')}
+          </Heading>
+          <Box>
+            {pending.map((todo) => (
+              <TodoCard key={todo.id} todo={todo} onToggle={handleToggle} onEdit={handleEdit} onDelete={handleDelete} />
+            ))}
+          </Box>
+        </Box>
+      )}
+
+      {completed.length > 0 && (
+        <Box>
+          <Heading fontSize="heading.2" fontWeight="heading.2" color="text-primary" borderBottom="1px solid"
+            borderColor="border-gray"
+            paddingBottom="8px">
+            {t('dashboard.completed')}
+          </Heading>
+          <Box>
+            {completed.map((todo) => (
+              <TodoCard key={todo.id} todo={todo} onToggle={handleToggle} onEdit={handleEdit} onDelete={handleDelete} />
+            ))}
+          </Box>
+        </Box>
+      )}
+    </VStack>
+  );
+}

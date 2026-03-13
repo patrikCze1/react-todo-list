@@ -70,6 +70,10 @@ const GlobalStyle = createGlobalStyle`
      font-size: 16px;
      height: 100%;
    }
+
+   button, input[type="submit"], input[type="reset"] {
+     color: white;
+   }
  `;
 
 export default GlobalStyle;
