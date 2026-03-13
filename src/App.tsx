@@ -3,6 +3,8 @@ import {useTranslation} from 'react-i18next';
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import {Login} from './pages/Login';
 import {Registration} from './pages/Registration';
+import {Dashbaord} from './pages/Dashboard';
+import {ProtectedRoute} from './components/auth/ProtectedRoute';
 
 function App() {
   const {i18n, t} = useTranslation();
@@ -21,6 +23,9 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/registration" element={<Registration />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Dashbaord />} />
+          </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
