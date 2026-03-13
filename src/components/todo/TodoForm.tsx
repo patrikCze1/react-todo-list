@@ -108,7 +108,7 @@ export default function TodoForm() {
           />
         </FieldRoot>
 
-        <HStack flexDirection={{base: 'column', md: 'row'}} justifyContent="space-between" marginTop="32px" gap="12px">
+        <HStack flexDirection={{base: 'column-reverse', md: 'row'}} justifyContent="space-between" marginTop="32px" gap="12px">
           <Button
             type="button"
             onClick={() => navigate('/')}
@@ -121,6 +121,7 @@ export default function TodoForm() {
             color="text-primary"
             borderColor="fill-gray"
             _hover={{bg: 'fill-gray-hover'}}
+            width={{base: '100%', md: 'auto'}}
           >
             {isEditing ? t('todoForm.cancel') : t('todoForm.discard')}
           </Button>
@@ -132,6 +133,7 @@ export default function TodoForm() {
             fontWeight="text.alternative"
             disabled={isLoading}
             loading={isLoading}
+            width={{base: '100%', md: 'auto'}}
           >
             <HStack gap="4px">
               <Text color="text-white">{isEditing ? t('todoForm.save') : t('todoForm.create')}</Text>

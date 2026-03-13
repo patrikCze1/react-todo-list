@@ -22,7 +22,7 @@ export function Dashbaord() {
 
   return (
     <Box bg="fill-white" borderRadius="16px" padding="32px" marginTop="8px">
-      <HStack justifyContent="space-between" alignItems="flex-start">
+      <HStack flexDirection={{base: 'column', md: 'row'}} justifyContent="space-between" alignItems="flex-start" gap="16px">
         <Box>
           <Heading fontSize="heading.1" fontWeight="heading.1" color="text-primary">
             {t('dashboard.greeting', {name: user?.username})}
@@ -31,7 +31,7 @@ export function Dashbaord() {
             {today}
           </Text>
         </Box>
-        <Button size="sm" borderRadius="100px" onClick={handleCreateNewTaskClick}>
+        <Button size="sm" borderRadius="100px" width={{base: '100%', md: 'auto'}} onClick={handleCreateNewTaskClick}>
           <HStack gap="4px">
             <Text color='text-white' fontSize="text.small" fontWeight='text.alternative'>{t('dashboard.addTask')}</Text>
             <Image src={iconAdd} alt="" width="16px" height="16px" filter="brightness(0) invert(1)" />
