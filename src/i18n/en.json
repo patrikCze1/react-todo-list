@@ -35,5 +35,9 @@
   "todoForm.discard": "Discard",
   "todoForm.save": "Save changes",
   "todoForm.create": "Create task",
-  "todoForm.titleRequired": "Title is required"
+  "todoForm.titleRequired": "Title is required",
+  "toast.created": "Task created",
+  "toast.updated": "Task updated",
+  "toast.deleted": "Task deleted",
+  "toast.error": "Something went wrong"
 }

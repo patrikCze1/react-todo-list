@@ -5,6 +5,7 @@ import {useNavigate} from 'react-router-dom';
 import axiosInstance from '../../api/axiosInstance';
 import logo from '../../assets/logo.svg';
 import type {Todo} from '../../types/todo';
+import {toaster} from '../ui/toaster';
 import TodoCard from './TodoCard';
 
 export default function TodoHandler() {
@@ -35,9 +36,13 @@ export default function TodoHandler() {
     const todo = todos.find((t) => t.id === id);
     if (!todo) return;
 
-    const endpoint = todo.completed ? `/api/todo/${id}/incomplete` : `/api/todo/${id}/complete`;
-    await axiosInstance.post(endpoint);
-    setTodos((prev) => prev.map((t) => (t.id === id ? {...t, completed: !t.completed} : t)));
+    try {
+      const endpoint = todo.completed ? `/api/todo/${id}/incomplete` : `/api/todo/${id}/complete`;
+      await axiosInstance.post(endpoint);
+      setTodos((prev) => prev.map((t) => (t.id === id ? {...t, completed: !t.completed} : t)));
+    } catch {
+      toaster.error({title: t('toast.error')});
+    }
   };
 
   const handleEdit = (id: string) => {
@@ -45,8 +50,13 @@ export default function TodoHandler() {
   };
 
   const handleDelete = async (id: string) => {
-    await axiosInstance.delete(`/api/todo/${id}`);
-    setTodos((prev) => prev.filter((t) => t.id !== id));
+    try {
+      await axiosInstance.delete(`/api/todo/${id}`);
+      setTodos((prev) => prev.filter((t) => t.id !== id));
+      toaster.success({title: t('toast.deleted')});
+    } catch {
+      toaster.error({title: t('toast.error')});
+    }
   };
 
   if (loading) return null;

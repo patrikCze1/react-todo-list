@@ -5,6 +5,7 @@ import {useNavigate, useParams} from 'react-router-dom';
 import iconBackwards from '../../assets/icons/icon-backwards.svg';
 import iconCheck from '../../assets/icons/icon-check.svg';
 import axiosInstance from '../../api/axiosInstance';
+import {toaster} from '../ui/toaster';
 
 export default function TodoForm() {
   const {t} = useTranslation();
@@ -39,10 +40,14 @@ export default function TodoForm() {
     try {
       if (isEditing) {
         await axiosInstance.put(`/api/todo/${id}`, {title, description: description || undefined});
+        toaster.success({title: t('toast.updated')});
       } else {
         await axiosInstance.post('/api/todo', {title, description: description || undefined});
+        toaster.success({title: t('toast.created')});
       }
       navigate('/');
+    } catch {
+      toaster.error({title: t('toast.error')});
     } finally {
       setIsLoading(false);
     }

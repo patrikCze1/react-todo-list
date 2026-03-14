@@ -1,8 +1,9 @@
-import {ChakraProvider} from '@chakra-ui/react';
+import {ChakraProvider, ToastCloseTrigger, ToastIndicator, ToastRoot, ToastTitle, Toaster} from '@chakra-ui/react';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {HelmetProvider} from 'react-helmet-async';
 import App from './App';
+import {toaster} from './components/ui/toaster';
 import {AuthProvider} from './context/AuthContext';
 import GlobalStyles from './GlobalStyles';
 import WebVitals from './WebVitals';
@@ -16,6 +17,17 @@ createRoot(document.getElementById('root')!).render(
         <AuthProvider>
           <App />
         </AuthProvider>
+        {/* @ts-expect-error Chakra v3 + React 19 children typing issue */}
+        <Toaster toaster={toaster} width="240px">
+          {(toast: {title?: React.ReactNode; description?: React.ReactNode}) => (
+            <ToastRoot style={{minHeight: '40px', height: 'auto', display: 'flex', alignItems: 'center', color: 'white', padding: '0 16px'}}>
+              <ToastIndicator />
+              {/* @ts-expect-error Chakra v3 + React 19 children typing issue */}
+              {toast.title && <ToastTitle color="white">{toast.title}</ToastTitle>}
+              <ToastCloseTrigger />
+            </ToastRoot>
+          )}
+        </Toaster>
         <GlobalStyles />
         <WebVitals showStatusInConsoleLog />
       </HelmetProvider>
