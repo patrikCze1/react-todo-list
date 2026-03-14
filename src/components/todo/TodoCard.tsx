@@ -18,7 +18,6 @@ function CheckCircle({checked, onClick}: {checked: boolean; onClick: () => void}
   return (
     <Box
       as="button"
-      onClick={onClick}
       width="28px"
       height="28px"
       minWidth="28px"
@@ -31,9 +30,16 @@ function CheckCircle({checked, onClick}: {checked: boolean; onClick: () => void}
       justifyContent="center"
       cursor="pointer"
       _hover={{borderColor: checked ? undefined : 'fill-brand'}}
+      onClick={onClick}
     >
       {checked && (
-        <Image src={iconCheck} alt="Check" width="16px" height="16px" style={{filter: 'brightness(0) invert(1)'}} />
+        <Image
+          src={iconCheck}
+          alt="Check"
+          width="16px"
+          height="16px"
+          style={{filter: 'brightness(0) invert(1)'}}
+        />
       )}
     </Box>
   );
@@ -56,15 +62,16 @@ export default function TodoCard({todo, onToggle, onEdit, onDelete}: TodoCardPro
   }, [menuOpen]);
 
   return (
-    <HStack
-      padding="16px 0"
-      justifyContent="space-between"
-      alignItems="center"
-    >
+    <HStack padding="16px 0" justifyContent="space-between" alignItems="center">
       <HStack gap="12px" alignItems="center">
         <CheckCircle checked={todo.completed} onClick={() => onToggle(todo.id)} />
         <Box>
-          <Text fontSize="heading.3" fontWeight="heading.3" color="text-primary" paddingBottom="4px">
+          <Text
+            fontSize="heading.3"
+            fontWeight="heading.3"
+            color="text-primary"
+            paddingBottom="4px"
+          >
             {todo.title}
           </Text>
           {todo.description && (
@@ -82,7 +89,7 @@ export default function TodoCard({todo, onToggle, onEdit, onDelete}: TodoCardPro
           size="sm"
           padding="0"
           minWidth="auto"
-          backgroundColor='transparent'
+          backgroundColor="transparent"
           _hover={{bg: 'fill-gray-hover'}}
           rounded="full"
           w="36px"
@@ -144,7 +151,16 @@ export default function TodoCard({todo, onToggle, onEdit, onDelete}: TodoCardPro
                 onDelete(todo.id);
               }}
             >
-              <Image src={iconDelete} alt="" width="16px" height="16px" style={{filter: 'brightness(0) saturate(100%) invert(15%) sepia(90%) saturate(5000%) hue-rotate(0deg)'}} />
+              <Image
+                src={iconDelete}
+                alt=""
+                width="16px"
+                height="16px"
+                style={{
+                  filter:
+                    'brightness(0) saturate(100%) invert(15%) sepia(90%) saturate(5000%) hue-rotate(0deg)',
+                }}
+              />
               <Text fontSize="text.base" fontWeight="text.base" color="text-danger">
                 {t('todo.delete')}
               </Text>

@@ -2,6 +2,8 @@ import {createContext, ReactNode, useContext, useEffect, useState} from 'react';
 
 import axiosInstance from '../api/axiosInstance';
 import type {AuthContextType, User} from '../types/auth';
+import {useTranslation} from 'react-i18next';
+import {toaster} from '../components/ui/toaster';
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -15,6 +17,7 @@ let didInit = false;
 export function AuthProvider({children}: {children: ReactNode}) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const {t} = useTranslation();
 
   useEffect(() => {
     if (!didInit) {
@@ -38,16 +41,21 @@ export function AuthProvider({children}: {children: ReactNode}) {
   }, []);
 
   const login = async (username: string, password: string) => {
-    const response = await axiosInstance.post('/api/login', {
-      username,
-      password,
-    });
-    const {accessToken, refreshToken} = response.data;
-    localStorage.setItem('accessToken', accessToken);
-    localStorage.setItem('refreshToken', refreshToken);
+    try {
+      const response = await axiosInstance.post('/api/login', {
+        username,
+        password,
+      });
+      const {accessToken, refreshToken} = response.data;
+      localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('refreshToken', refreshToken);
 
-    const userResponse = await axiosInstance.get('/api/user/me');
-    setUser(userResponse.data);
+      const userResponse = await axiosInstance.get('/api/user/me');
+      setUser(userResponse.data);
+    } catch (error) {
+      console.error('Error logging in:', error);
+      toaster.error({title: t('toast.error')});
+    }
   };
 
   const register = async (username: string, password: string) => {

@@ -3,7 +3,7 @@ import {useTranslation} from 'react-i18next';
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import {Login} from './pages/Login';
 import {Registration} from './pages/Registration';
-import {Dashbaord} from './pages/Dashboard';
+import {Dashboard} from './pages/Dashboard';
 import {ProtectedRoute} from './components/auth/ProtectedRoute';
 import MainLayout from './components/layout/MainLayout';
 import TodoFormPage from './pages/TodoFormPage';
@@ -27,7 +27,7 @@ function App() {
           <Route path="/registration" element={<Registration />} />
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/" element={<Dashbaord />} />
+              <Route path="/" element={<Dashboard />} />
               <Route path="/todo/new" element={<TodoFormPage />} />
               <Route path="/todo/:id/edit" element={<TodoFormPage />} />
             </Route>

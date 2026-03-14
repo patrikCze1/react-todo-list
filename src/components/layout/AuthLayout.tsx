@@ -1,14 +1,4 @@
-import {
-  Box,
-  Button,
-  Center,
-  Heading,
-  HStack,
-  Image,
-  Input,
-  Text,
-  VStack,
-} from '@chakra-ui/react';
+import {Box, Button, Center, Heading, HStack, Image, Input, Text, VStack} from '@chakra-ui/react';
 import {type FormEvent, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {Link as RouterLink, useNavigate} from 'react-router-dom';
@@ -55,18 +45,13 @@ export function AuthLayout({
 
     try {
       if (mode === 'login') {
-        await auth.login(username, password);
+        await auth.login(username.trim(), password);
       } else {
-        await auth.register(username, password);
+        await auth.register(username.trim(), password);
       }
       navigate('/');
-    } catch (err) {
-      if (err instanceof Error && 'response' in err) {
-        const axiosErr = err as {response?: {data?: {error?: string}}};
-        setError(axiosErr.response?.data?.error ?? t(errorGenericKey));
-      } else {
-        setError(t(errorGenericKey));
-      }
+    } catch (err: Error | any) {
+      setError(err.response?.data?.error ?? t(errorGenericKey));
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +70,7 @@ export function AuthLayout({
           width="100%"
           padding="32px"
           borderRadius="16px"
-          backgroundColor="#FFFFFF"
+          backgroundColor="fill-white"
           borderColor="border-brand"
         >
           <VStack gap="24px" align="stretch">
@@ -125,7 +110,6 @@ export function AuthLayout({
                   size="lg"
                   borderColor="border-gray"
                   borderRadius="4px"
-                  backgroundColor="#FFFFFF"
                   _focus={{borderColor: 'border-brand'}}
                 />
               </Box>
@@ -152,7 +136,6 @@ export function AuthLayout({
                     size="lg"
                     borderColor="border-gray"
                     borderRadius="4px"
-                    backgroundColor="#FFFFFF"
                     paddingRight="40px"
                     _focus={{borderColor: 'border-brand'}}
                   />
@@ -170,8 +153,8 @@ export function AuthLayout({
                       border: 'none',
                       padding: 0,
                     }}
-                    onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? t('auth.password.hide') : t('auth.password.show')}
+                    onClick={() => setShowPassword(!showPassword)}
                   >
                     <Image
                       src={showPassword ? iconHide : iconShow}
