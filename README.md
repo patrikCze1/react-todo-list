@@ -1,55 +1,115 @@
-# Quick Overview
+# Zentask — To-Do App
 
-- This repository is built on [Create React App](https://github.com/facebook/create-react-app) with TypeScript configuration
-- [Chakra Theme](https://chakra-ui.com/) is set up with all the colors and sizes
-- For unit testing, [Jest](https://jestjs.io/) is already installed
-- You will use our prettier, eslint, and typescript config for static testing <br/> `npm run eslint && npm run prettify && npm run typecheck`
+A full-stack To-Do application built with React 19, TypeScript, Chakra UI v3, and an Express.js backend with NeDB.
 
-For a quick start follow these commands
+![Banner](./src/assets/readme/banner.png)
+
+## Quick Start
 
 ```sh
 npm install
 npm start
 ```
 
-Then open [localhost:3000](http://localhost:3000/) to see your app.
-Or open [localhost:3001/api/docs](http://localhost:3001/api/docs) to see APIs you will be working with<br>
+- App: [localhost:3000](http://localhost:3000/)
+- API docs: [localhost:3001/api/docs](http://localhost:3001/api/docs)
 
----
+## Scripts
 
-![Alt text](./src/assets/readme/banner.png)
+| Command | Description |
+|---|---|
+| `npm start` | Start frontend (Vite) + backend (Express) concurrently |
+| `npm test` | Run Jest unit tests |
+| `npm run build` | TypeScript check + Vite production build |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm run eslint` | Lint and auto-fix with ESLint |
+| `npm run prettify` | Format code with Prettier |
 
-**Your task will be to write a `To-Do app`.** <br/>
-You might think a to-do list isn't a challenge, and
-that's right, that is why we're gonna make it a little bit harder.
+## Tech Stack
 
-You can use the `Chakra UI` design system with our style theme. This means that you will create the entire task based on the [Figma specification](https://www.figma.com/file/JoD25P1n4ALPTdt1wesM1S/Zentask---Frontend-Assignment?type=design&t=qZXHzbWa37NSYGcn-6).
+- **Frontend**: React 19, TypeScript, Vite
+- **UI**: Chakra UI v3, styled-components (global reset)
+- **Routing**: React Router v7 (nested layout routes)
+- **HTTP**: Axios with interceptors (JWT refresh flow)
+- **Auth**: Context API (`AuthContext`) with access/refresh tokens in localStorage
+- **i18n**: i18next + react-i18next
+- **Testing**: Jest, React Testing Library, jest-environment-jsdom
+- **Backend**: Express 5, NeDB, bcrypt, jsonwebtoken
 
-The assignment will not be completely detailed, i.e. you will have to think about the details. How you handle it is up to you and we will grade you accordingly. You will be given a rough description, and figma specification.
+## Project Structure
 
-| Title                  | 1.                                                                                                                                    | 2.                                                                                                                          | 3.                                                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Requirements**       | Statefull fetching                                                                                                                    | Error handling                                                                                                              | Write utility function to get formatted current date and test with jest                                                                |
-| **What we appreciate** | Responsive design _(Desktop, Tablet, and Mobile)_                                                                                     | Basic component system _(Button, Checkbox, Card, etc.)_                                                                     | Chakra UI / tailwind setup _(Chakra is already set up in the project, but feel free to ditch or overwrite the current implementation)_ |
-| **Where we relieve**   | Don't have time to waste with fancy design or tranlations. Write a simple proof of concept and focus on the logical part of your code | Performance _(let's focus on delivering a working project, we can discuss potential improvements in our online interview )_ |                                                                                                                                        |
+```
+src/
+├── api/
+│   └── axiosInstance.ts        # Axios instance with auth interceptors & token refresh
+├── assets/                     # SVG icons, logo, images
+├── components/
+│   ├── auth/
+│   │   └── ProtectedRoute.tsx  # Auth guard with loading skeleton
+│   ├── layout/
+│   │   ├── AuthLayout.tsx      # Shared login/register form layout
+│   │   └── MainLayout.tsx      # Authenticated layout (header, avatar, logout)
+│   ├── the/
+│   │   └── Logo.tsx
+│   ├── todo/
+│   │   ├── TodoCard.tsx        # Single todo item with actions dropdown
+│   │   ├── TodoForm.tsx        # Create/edit todo form with validation
+│   │   └── TodoHandler.tsx     # Todo list with pending/completed sections
+│   └── ui/
+│       └── toaster.tsx         # Centralized toast notifications
+├── context/
+│   └── AuthContext.tsx          # Auth state, login/register/logout
+├── i18n/
+│   ├── i18n.ts                 # i18next configuration
+│   └── en.json                 # English translations
+├── pages/
+│   ├── Dashboard.tsx           # Main page with greeting + todo list
+│   ├── Login.tsx
+│   ├── Registration.tsx
+│   └── TodoFormPage.tsx
+├── types/
+│   ├── auth.ts                 # User, AuthContextType
+│   └── todo.ts                 # Todo
+├── App.tsx                     # Routes definition
+├── GlobalStyles.tsx            # CSS reset (styled-components)
+├── theme.tsx                   # Chakra UI custom theme
+└── index.tsx                   # Entry point with providers
 
-**Feel free to update update the readme.md with any notes, feedback or comments**
+backend/
+├── server.ts                   # Express server (port 3001)
+├── database/                   # NeDB collections (users, todos)
+├── routes/                     # API route definitions
+├── handlers/                   # Request handlers
+├── utils/                      # JWT, bcrypt helpers
+├── validators/                 # Input validation
+└── swagger/                    # API documentation
+```
 
-### Description
+## Features
 
-You will create a simple to-do app, with a user register and login. You will work with local BE, already pre-build in your project.
+- **Authentication** — Login and registration with JWT access/refresh token flow. Automatic token refresh on 401 responses.
+- **Protected Routes** — Unauthenticated users are redirected to `/login`. Loading state shows a skeleton UI.
+- **Todo CRUD** — Create, edit, delete, and toggle completion status of todos.
+- **Toast Notifications** — Success/error feedback for all mutations.
+- **Responsive Design** — Adapts to desktop, tablet, and mobile viewports.
+- **i18n** — All user-facing strings are translatable via i18next.
 
-1. First, you will handle authentication, including login and register page.
-2. Then you create a simple todo list with all todos assigned to logged-in
-3. Each todo has quick actions button, that will reveal delete and complete actions
-4. On todo click, you will be redirected to the todo detail page
-5. On the todo detail page, you see todo in full length and have options to edit the todo as well as delete and mark it as completed
+## Testing
 
-## Important links
+```sh
+npm test
+```
 
-- [Api docs](http://localhost:3001/api/docs) _(will work only when the project is locally started)_
+Tests cover:
+
+- **AuthContext** — Login/logout flow, token storage, provider boundary
+- **ProtectedRoute** — Loading skeleton, redirect when unauthenticated, render when authenticated
+- **AuthLayout** — Form rendering, validation, login/register submit, error display, password toggle
+- **TodoForm** — Create/edit modes, title validation, API calls, navigation
+- **TodoHandler** — Empty state, pending/completed sections, toggle/delete/edit actions, error toasts
+
+## Important Links
+
+- [API docs](http://localhost:3001/api/docs) _(requires local server)_
 - [Figma specification](https://www.figma.com/file/JoD25P1n4ALPTdt1wesM1S/Zentask---Frontend-Assignment?type=design&t=qZXHzbWa37NSYGcn-6)
 - [Chakra UI](https://chakra-ui.com/)
-- [Jest](https://jestjs.io/)
-
-**That's it! Good luck!**
