@@ -2,8 +2,6 @@
 
 A full-stack To-Do application built with React 19, TypeScript, Chakra UI v3, and an Express.js backend with NeDB.
 
-![Banner](./src/assets/readme/banner.png)
-
 ## Quick Start
 
 ```sh
@@ -16,14 +14,14 @@ npm start
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm start` | Start frontend (Vite) + backend (Express) concurrently |
-| `npm test` | Run Jest unit tests |
-| `npm run build` | TypeScript check + Vite production build |
-| `npm run typecheck` | Run `tsc --noEmit` |
-| `npm run eslint` | Lint and auto-fix with ESLint |
-| `npm run prettify` | Format code with Prettier |
+| Command             | Description                                            |
+| ------------------- | ------------------------------------------------------ |
+| `npm start`         | Start frontend (Vite) + backend (Express) concurrently |
+| `npm test`          | Run Jest unit tests                                    |
+| `npm run build`     | TypeScript check + Vite production build               |
+| `npm run typecheck` | Run `tsc --noEmit`                                     |
+| `npm run eslint`    | Lint and auto-fix with ESLint                          |
+| `npm run prettify`  | Format code with Prettier                              |
 
 ## Tech Stack
 
