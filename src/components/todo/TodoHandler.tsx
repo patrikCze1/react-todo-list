@@ -1,45 +1,24 @@
 import {Box, Heading, Image, Text, VStack} from '@chakra-ui/react';
-import {useCallback, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate} from 'react-router-dom';
-import axiosInstance from '../../api/axiosInstance';
+import {useDeleteTodo, useTodos, useToggleTodo} from '../../api/hooks/useTodos';
 import logo from '../../assets/logo.svg';
-import type {Todo} from '../../types/todo';
 import {toaster} from '../ui/toaster';
 import TodoCard from './TodoCard';
 
 export default function TodoHandler() {
   const {t} = useTranslation();
   const navigate = useNavigate();
-  const [todos, setTodos] = useState<Todo[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const fetchTodos = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await axiosInstance.get<{todos: Todo[]}>('/api/todo/list');
-
-      setTodos(res.data.todos);
-    } catch (error) {
-      console.error('Error fetching todos:', error);
-      toaster.error({title: t('toast.error')});
-    } finally {
-      setLoading(false);
-    }
-  }, [t]);
-
-  useEffect(() => {
-    fetchTodos();
-  }, [fetchTodos]);
+  const {data: todos = [], isLoading} = useTodos();
+  const toggleTodo = useToggleTodo();
+  const deleteTodo = useDeleteTodo();
 
   const handleToggle = async (id: string) => {
     const todo = todos.find((t) => t.id === id);
     if (!todo) return;
 
     try {
-      const endpoint = todo.completed ? `/api/todo/${id}/incomplete` : `/api/todo/${id}/complete`;
-      await axiosInstance.post(endpoint);
-      setTodos((prev) => prev.map((t) => (t.id === id ? {...t, completed: !t.completed} : t)));
+      await toggleTodo.mutateAsync({id, completed: todo.completed});
       toaster.success({title: t('toast.updated')});
     } catch {
       toaster.error({title: t('toast.error')});
@@ -52,15 +31,14 @@ export default function TodoHandler() {
 
   const handleDelete = async (id: string) => {
     try {
-      await axiosInstance.delete(`/api/todo/${id}`);
-      setTodos((prev) => prev.filter((t) => t.id !== id));
+      await deleteTodo.mutateAsync(id);
       toaster.success({title: t('toast.deleted')});
     } catch {
       toaster.error({title: t('toast.error')});
     }
   };
 
-  if (loading) return null;
+  if (isLoading) return null;
 
   const pending = todos.filter((t) => !t.completed);
   const completed = todos.filter((t) => t.completed);

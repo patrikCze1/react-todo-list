@@ -12,12 +12,12 @@ import {
   Text,
   Textarea,
 } from '@chakra-ui/react';
-import {type FormEvent, useCallback, useEffect, useState} from 'react';
+import {type FormEvent, useEffect, useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {useNavigate, useParams} from 'react-router-dom';
 import iconBackwards from '../../assets/icons/icon-backwards.svg';
 import iconCheck from '../../assets/icons/icon-check.svg';
-import axiosInstance from '../../api/axiosInstance';
+import {useCreateTodo, useTodo, useUpdateTodo} from '../../api/hooks/useTodos';
 import {toaster} from '../ui/toaster';
 
 export default function TodoForm() {
@@ -28,30 +28,19 @@ export default function TodoForm() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [titleError, setTitleError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
 
-  const fetchTodo = useCallback(
-    async (id: string) => {
-      setIsLoading(true);
-      try {
-        const res = await axiosInstance.get(`/api/todo/${id}`);
-        const todo = res.data.todo ?? res.data;
-        setTitle(todo.title);
-        setDescription(todo.description ?? '');
-      } catch (error) {
-        console.error('Error fetching todo:', error);
-        toaster.error({title: t('toast.error')});
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [t]
-  );
+  const {data: todo, isLoading: isFetching} = useTodo(id);
+  const createTodo = useCreateTodo();
+  const updateTodo = useUpdateTodo();
+
+  const isLoading = isFetching || createTodo.isPending || updateTodo.isPending;
 
   useEffect(() => {
-    if (!id) return;
-    fetchTodo(id);
-  }, [id, fetchTodo]);
+    if (todo) {
+      setTitle(todo.title);
+      setDescription(todo.description ?? '');
+    }
+  }, [todo]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -62,21 +51,18 @@ export default function TodoForm() {
     }
 
     setTitleError('');
-    setIsLoading(true);
 
     try {
       if (isEditing) {
-        await axiosInstance.put(`/api/todo/${id}`, {title, description: description || undefined});
+        await updateTodo.mutateAsync({id: id!, title, description: description || undefined});
         toaster.success({title: t('toast.updated')});
       } else {
-        await axiosInstance.post('/api/todo', {title, description: description || undefined});
+        await createTodo.mutateAsync({title, description: description || undefined});
         toaster.success({title: t('toast.created')});
       }
       navigate('/');
     } catch {
       toaster.error({title: t('toast.error')});
-    } finally {
-      setIsLoading(false);
     }
   };
 
